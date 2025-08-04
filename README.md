@@ -9,7 +9,8 @@ This project is a .NET 8 xUnit Test Project designed to help you master LINQ. Al
 - Run the tests using your preferred method (Test Explorer, `dotnet test`, etc.).
 
 ## Project Structure
-- `UnitTest1.cs` (to be replaced/expanded): Contains LINQ practice tests.
+- `UnitTest.cs` (to be replaced/expanded): Contains LINQ practice tests.
+- `UnitTest_Answers.cs`: Contains all the answers.
 - Additional files/classes will be added as needed for LINQ scenarios.
 
 ## Getting Started
