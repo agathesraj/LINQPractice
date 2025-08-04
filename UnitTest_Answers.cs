@@ -1,4 +1,3 @@
-       
 using System;
 using System.Linq;
 using Xunit;
@@ -475,6 +474,216 @@ namespace LINQMasteryTests
             // Assert
             Assert.NotNull(longest);
             Assert.Equal("Charlie", longest.Name);
+        }
+
+        [Fact]
+        public void GetStationeryProductsOver10Dollars_ReturnsCorrectProducts()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+
+            // Act
+            var result = products.Where(p => p.Category == "Stationery" && p.Price > 10);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.Single(result);
+            Assert.Equal("Book", result.First().Name);
+        }
+
+        [Fact]
+        public void GetProductNamesAndStocks_ReturnsAnonymousProjection()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+
+            // Act
+            var projection = products.Select(p => new { p.Name, p.Stock });
+
+            // Assert
+            Assert.NotNull(projection);
+            Assert.Contains(projection, x => x.Name == "Pen" && x.Stock == 200);
+        }
+
+        [Fact]
+        public void GetProductCountPerCategory_ReturnsCorrectCounts()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+
+            // Act
+            var counts = products.GroupBy(p => p.Category).Select(g => new { Category = g.Key, Count = g.Count() });
+
+            // Assert
+            Assert.NotNull(counts);
+            Assert.Contains(counts, x => x.Category == "Stationery" && x.Count == 2);
+            Assert.Contains(counts, x => x.Category == "Electronics" && x.Count == 2);
+            Assert.Contains(counts, x => x.Category == "Accessories" && x.Count == 1);
+        }
+
+        [Fact]
+        public void GetCommonProductIdsBetweenFirstTwoOrders_ReturnsCorrectIds()
+        {
+            // Arrange
+            var orders = SampleData.GetOrders();
+
+            // Act
+            var common = orders[0].ProductIds.Intersect(orders[1].ProductIds);
+
+            // Assert
+            Assert.NotNull(common);
+            Assert.Empty(common);
+        }
+
+        [Fact]
+        public void GetAllOrderedProductNames_ReturnsFlattenedList()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+            var orders = SampleData.GetOrders();
+
+            // Act
+            var orderedNames = orders.SelectMany(o => o.ProductIds).Distinct().Join(products, id => id, p => p.Id, (id, p) => p.Name);
+
+            // Assert
+            Assert.NotNull(orderedNames);
+            Assert.Contains("Book", orderedNames);
+            Assert.Contains("Laptop", orderedNames);
+            Assert.Equal(5, orderedNames.Count());
+        }
+
+        [Fact]
+        public void GetMaxStockProduct_ReturnsCorrectProduct()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+
+            // Act
+            var maxStockProduct = products.OrderByDescending(p => p.Stock).First();
+
+            // Assert
+            Assert.NotNull(maxStockProduct);
+            Assert.Equal("Pen", maxStockProduct.Name);
+        }
+
+        [Fact]
+        public void AllProductsAreInStock_ReturnsTrue()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+
+            // Act
+            var allInStock = products.All(p => p.Stock > 0);
+
+            // Assert
+            Assert.True(allInStock);
+        }
+
+        [Fact]
+        public void GetStudentsWhoReviewedEveryProduct_ReturnsCorrectStudents()
+        {
+            // Arrange
+            var students = SampleData.GetStudents();
+            var products = SampleData.GetProducts();
+            var reviews = SampleData.GetReviews();
+
+            // Act
+            var allReviewers = students.Where(s => products.All(p => reviews.Any(r => r.ProductId == p.Id && r.StudentId == s.Id)));
+
+            // Assert
+            Assert.NotNull(allReviewers);
+            Assert.Empty(allReviewers); // No student reviewed every product in sample data
+        }
+
+        [Fact]
+        public void GetTeachersWithMultipleCourseCategories_ReturnsCorrectTeachers()
+        {
+            // Arrange
+            var teachers = SampleData.GetTeachers();
+            var courseCategories = SampleData.GetCourseCategories();
+
+            // Act
+            var multiCategoryTeachers = teachers.Where(t => t.CourseIds.Select(cid => courseCategories.FirstOrDefault(cc => cc.CourseId == cid)?.Category).Distinct().Count() > 1);
+
+            // Assert
+            Assert.NotNull(multiCategoryTeachers);
+            Assert.Single(multiCategoryTeachers);
+            Assert.Equal("Dr. Smith", multiCategoryTeachers.First().Name);
+        }
+
+        [Fact]
+        public void GetProductWithMostUniqueReviewers_ReturnsCorrectProduct()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+            var reviews = SampleData.GetReviews();
+
+            // Act
+            var mostReviewed = products.Select(p => new { Product = p, ReviewerCount = reviews.Where(r => r.ProductId == p.Id).Select(r => r.StudentId).Distinct().Count() })
+                .OrderByDescending(x => x.ReviewerCount).First().Product;
+
+            // Assert
+            Assert.NotNull(mostReviewed);
+            Assert.Equal("Book", mostReviewed.Name);
+        }
+
+        [Fact]
+        public void GetStudentsWhoNeverReviewedAnyProduct_ReturnsCorrectStudents()
+        {
+            // Arrange
+            var students = SampleData.GetStudents();
+            var reviews = SampleData.GetReviews();
+
+            // Act
+            var neverReviewed = students.Where(s => !reviews.Any(r => r.StudentId == s.Id));
+
+            // Assert
+            Assert.NotNull(neverReviewed);
+            // Sample data: at least one student has not reviewed
+        }
+
+        [Fact]
+        public void GetAverageNumberOfProductsPerOrder_ReturnsCorrectAverage()
+        {
+            // Arrange
+            var orders = SampleData.GetOrders();
+
+            // Act
+            var avgProducts = orders.Average(o => o.ProductIds.Count);
+
+            // Assert
+            Assert.True(avgProducts > 0);
+        }
+
+        [Fact]
+        public void GetStudentsWhoOrderedAndReviewedSameProduct_ReturnsCorrectStudents()
+        {
+            // Arrange
+            var students = SampleData.GetStudents();
+            var orders = SampleData.GetOrders();
+            var reviews = SampleData.GetReviews();
+
+            // Act
+            var both = students.Where(s => orders.Where(o => o.StudentId == s.Id).SelectMany(o => o.ProductIds).Intersect(reviews.Where(r => r.StudentId == s.Id).Select(r => r.ProductId)).Any());
+
+            // Assert
+            Assert.NotNull(both);
+        }
+
+        [Fact]
+        public void GetProductsWithOnlyFiveStarReviews_ReturnsCorrectProducts()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+            var reviews = SampleData.GetReviews();
+
+            // Act
+            var onlyFiveStars = products.Where(p => reviews.Any(r => r.ProductId == p.Id) && reviews.Where(r => r.ProductId == p.Id).All(r => r.Rating == 5));
+
+            // Assert
+            Assert.NotNull(onlyFiveStars);
+            Assert.Single(onlyFiveStars);
+            Assert.Equal("Laptop", onlyFiveStars.First().Name);
         }
     }
 }

@@ -1,4 +1,3 @@
-
 using System;
 using System.Linq;
 using Xunit;
@@ -426,6 +425,229 @@ namespace LINQMasteryTests
             // Assert
             Assert.NotNull(longest);
             Assert.Equal("Charlie", longest.Name);
+        }
+
+        [Fact]
+        public void GetStationeryProductsOver10Dollars_ReturnsCorrectProducts()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+
+            // Act
+            // TODO: Write LINQ query to get Stationery products with Price > 10
+            var result =
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.Single(result);
+            Assert.Equal("Book", result.First().Name);
+        }
+
+        [Fact]
+        public void GetProductNamesAndStocks_ReturnsAnonymousProjection()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+
+            // Act
+            // TODO: Write LINQ query to select Name and Stock as anonymous type
+            var projection =
+
+            // Assert
+            Assert.NotNull(projection);
+            Assert.Contains(projection, x => x.Name == "Pen" && x.Stock == 200);
+        }
+
+        [Fact]
+        public void GetProductCountPerCategory_ReturnsCorrectCounts()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+
+            // Act
+            // TODO: Write LINQ query to get count of products per category
+            var counts =
+
+            // Assert
+            Assert.NotNull(counts);
+            Assert.Contains(counts, x => x.Category == "Stationery" && x.Count == 2);
+            Assert.Contains(counts, x => x.Category == "Electronics" && x.Count == 2);
+            Assert.Contains(counts, x => x.Category == "Accessories" && x.Count == 1);
+        }
+
+        [Fact]
+        public void GetCommonProductIdsBetweenFirstTwoOrders_ReturnsCorrectIds()
+        {
+            // Arrange
+            var orders = SampleData.GetOrders();
+
+            // Act
+            // TODO: Write LINQ query to get common ProductIds between first two orders
+            var common =
+
+            // Assert
+            Assert.NotNull(common);
+            Assert.Empty(common);
+        }
+
+        [Fact]
+        public void GetAllOrderedProductNames_ReturnsFlattenedList()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+            var orders = SampleData.GetOrders();
+
+            // Act
+            // TODO: Write LINQ query to get all product names that have been ordered (flattened, distinct)
+            var orderedNames =
+
+            // Assert
+            Assert.NotNull(orderedNames);
+            Assert.Contains("Book", orderedNames);
+            Assert.Contains("Laptop", orderedNames);
+            Assert.Equal(5, orderedNames.Count());
+        }
+
+        [Fact]
+        public void GetMaxStockProduct_ReturnsCorrectProduct()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+
+            // Act
+            // TODO: Write LINQ query to get the product with the maximum stock
+            var maxStockProduct =
+
+            // Assert
+            Assert.NotNull(maxStockProduct);
+            Assert.Equal("Pen", maxStockProduct.Name);
+        }
+
+        [Fact]
+        public void AllProductsAreInStock_ReturnsTrue()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+
+            // Act
+            // TODO: Write LINQ query to check if all products have Stock > 0
+            var allInStock =
+
+            // Assert
+            Assert.True(allInStock);
+        }
+
+        [Fact]
+        public void GetStudentsWhoReviewedEveryProduct_ReturnsCorrectStudents()
+        {
+            // Arrange
+            var students = SampleData.GetStudents();
+            var products = SampleData.GetProducts();
+            var reviews = SampleData.GetReviews();
+
+            // Act
+            // TODO: Write LINQ query to get students who have reviewed every product
+            var allReviewers =
+
+            // Assert
+            Assert.NotNull(allReviewers);
+            Assert.Empty(allReviewers); // No student reviewed every product in sample data
+        }
+
+        [Fact]
+        public void GetTeachersWithMultipleCourseCategories_ReturnsCorrectTeachers()
+        {
+            // Arrange
+            var teachers = SampleData.GetTeachers();
+            var courseCategories = SampleData.GetCourseCategories();
+
+            // Act
+            // TODO: Write LINQ query to get teachers who have taught at least two different categories
+            var multiCategoryTeachers =
+
+            // Assert
+            Assert.NotNull(multiCategoryTeachers);
+            Assert.Single(multiCategoryTeachers);
+            Assert.Equal("Dr. Smith", multiCategoryTeachers.First().Name);
+        }
+
+        [Fact]
+        public void GetProductWithMostUniqueReviewers_ReturnsCorrectProduct()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+            var reviews = SampleData.GetReviews();
+
+            // Act
+            // TODO: Write LINQ query to get product with most unique student reviewers
+            var mostReviewed =
+
+            // Assert
+            Assert.NotNull(mostReviewed);
+            Assert.Equal("Book", mostReviewed.Name);
+        }
+
+        [Fact]
+        public void GetStudentsWhoNeverReviewedAnyProduct_ReturnsCorrectStudents()
+        {
+            // Arrange
+            var students = SampleData.GetStudents();
+            var reviews = SampleData.GetReviews();
+
+            // Act
+            // TODO: Write LINQ query to get students who never reviewed any product
+            var neverReviewed =
+
+            // Assert
+            Assert.NotNull(neverReviewed);
+            // Sample data: at least one student has not reviewed
+        }
+
+        [Fact]
+        public void GetAverageNumberOfProductsPerOrder_ReturnsCorrectAverage()
+        {
+            // Arrange
+            var orders = SampleData.GetOrders();
+
+            // Act
+            // TODO: Write LINQ query to get average number of products per order
+            var avgProducts =
+
+            // Assert
+            Assert.True(avgProducts > 0);
+        }
+
+        [Fact]
+        public void GetStudentsWhoOrderedAndReviewedSameProduct_ReturnsCorrectStudents()
+        {
+            // Arrange
+            var students = SampleData.GetStudents();
+            var orders = SampleData.GetOrders();
+            var reviews = SampleData.GetReviews();
+
+            // Act
+            // TODO: Write LINQ query to get students who have both ordered and reviewed the same product
+            var both =
+
+            // Assert
+            Assert.NotNull(both);
+        }
+
+        [Fact]
+        public void GetProductsWithOnlyFiveStarReviews_ReturnsCorrectProducts()
+        {
+            // Arrange
+            var products = SampleData.GetProducts();
+            var reviews = SampleData.GetReviews();
+
+            // Act
+            // TODO: Write LINQ query to get products that have only ever received 5-star reviews
+            var onlyFiveStars =
+
+            // Assert
+            Assert.NotNull(onlyFiveStars);
+            Assert.Single(onlyFiveStars);
+            Assert.Equal("Laptop", onlyFiveStars.First().Name);
         }
     }
 }

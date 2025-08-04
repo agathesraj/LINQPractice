@@ -18,6 +18,12 @@ namespace LINQMasteryTests.Models
         public string Comment { get; set; }
     }
 
+    public class CourseCategory
+    {
+        public int CourseId { get; set; }
+        public string Category { get; set; }
+    }
+
     public static partial class SampleData
     {
         public static List<Teacher> GetTeachers() => new List<Teacher>
@@ -35,6 +41,14 @@ namespace LINQMasteryTests.Models
             new Review { ProductId = 3, StudentId = 4, Rating = 5, Comment = "Excellent laptop!" },
             new Review { ProductId = 4, StudentId = 5, Rating = 2, Comment = "Not accurate." },
             new Review { ProductId = 5, StudentId = 1, Rating = 4, Comment = "Nice backpack." }
+        };
+
+        public static List<CourseCategory> GetCourseCategories() => new List<CourseCategory>
+        {
+            new CourseCategory { CourseId = 1, Category = "Math" },
+            new CourseCategory { CourseId = 2, Category = "Science" },
+            new CourseCategory { CourseId = 3, Category = "Math" },
+            new CourseCategory { CourseId = 4, Category = "Literature" }
         };
     }
 }
